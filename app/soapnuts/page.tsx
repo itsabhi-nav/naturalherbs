@@ -6,14 +6,14 @@ import SmartImage from "@/components/SmartImage";
 import CtaBand from "@/components/CtaBand";
 import JsonLd from "@/components/JsonLd";
 import { SOAPNUT_SERVICES, SOAPNUT_CONCENTRATES, SOAPNUT_LEGACY } from "@/lib/data";
-import { SITE_URL, breadcrumb, itemBuilder } from "@/lib/seo";
+import { breadcrumb, itemBuilder, pageMetadata, collectionPage } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Soapnuts Export, Bulk Shells, Liquid Extract & Custom Packing",
   description:
-    "Sustainable soapnut solutions powering global businesses since 2005, bulk shells, liquid extracts and custom packing with 90% buyer retention. Leading organic soapnut exporter from India.",
-  alternates: { canonical: `${SITE_URL}/soapnuts` },
-};
+    "Sustainable soapnut solutions since 2005: bulk shells, liquid extracts and custom packing, with 90% buyer retention. Organic soapnut exporter from India.",
+  path: "/soapnuts",
+});
 
 function Check({ children }: { children: React.ReactNode }) {
   return (
@@ -33,6 +33,16 @@ export default function SoapnutsPage() {
     <>
       <JsonLd id="ld-soapnuts-bc" data={breadcrumb([{ name: "Soapnuts", path: "/soapnuts" }])} />
       <JsonLd id="ld-soapnuts-list" data={itemBuilder("soapnuts")} />
+      <JsonLd
+        id="ld-soapnuts-page"
+        data={collectionPage({
+          name: "Soapnut Products & Export",
+          description:
+            "Bulk soapnut shells, liquid extracts and custom packing for global businesses.",
+          path: "/soapnuts",
+          itemListPath: "/soapnuts",
+        })}
+      />
       <PageHero
         eyebrow="Soapnuts Export"
         title="Sustainable soapnut solutions"

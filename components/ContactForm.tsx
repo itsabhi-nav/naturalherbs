@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { BRAND } from "@/lib/data";
+import { track } from "@/lib/analytics";
 
 type Status = "idle" | "sent";
 
@@ -21,6 +22,7 @@ export default function ContactForm() {
     );
     window.location.href = `mailto:${BRAND.email}?subject=${subject}&body=${body}`;
     setStatus("sent");
+    track("contact_submit", { product: form.product });
   };
 
   const field =

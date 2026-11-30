@@ -4,14 +4,14 @@ import EntryExplorer from "@/components/EntryExplorer";
 import CtaBand from "@/components/CtaBand";
 import JsonLd from "@/components/JsonLd";
 import { EXTRACTS } from "@/lib/data";
-import { SITE_URL, breadcrumb, itemBuilder } from "@/lib/seo";
+import { breadcrumb, itemBuilder, pageMetadata, collectionPage } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Botanical & Herbal Extracts, 60+ Standardized Actives",
   description:
-    "Powder & liquid botanical extracts, 60+ standardized actives from Ashwagandha to Zingiber, backed by full certifications. Wholesale manufacturer and exporter from India.",
-  alternates: { canonical: `${SITE_URL}/herbal-extracts` },
-};
+    "Powder and liquid botanical extracts, 60+ standardized actives from Ashwagandha to Zingiber, with full certifications. Wholesale exporter from India.",
+  path: "/herbal-extracts",
+});
 
 export default function HerbalExtractsPage() {
   const items = EXTRACTS.map((e) => ({ name: e.name, sub: e.actives, note: e.benefit }));
@@ -20,6 +20,16 @@ export default function HerbalExtractsPage() {
     <>
       <JsonLd id="ld-extracts-bc" data={breadcrumb([{ name: "Herbal Extracts", path: "/herbal-extracts" }])} />
       <JsonLd id="ld-extracts-list" data={itemBuilder("extracts")} />
+      <JsonLd
+        id="ld-extracts-page"
+        data={collectionPage({
+          name: "Botanical & Herbal Extracts",
+          description:
+            "Sixty-plus standardized botanical extracts, every batch backed by essential certifications for quality and compliance.",
+          path: "/herbal-extracts",
+          itemListPath: "/herbal-extracts",
+        })}
+      />
       <PageHero
         eyebrow="The Herbal Extracts"
         title="Powder & liquid botanical extracts"

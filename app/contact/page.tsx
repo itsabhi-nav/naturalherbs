@@ -4,14 +4,16 @@ import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
 import { BRAND } from "@/lib/data";
-import { SITE_URL, SEO_SUMMARY, breadcrumb } from "@/lib/seo";
+import { SITE_URL, pageMetadata, breadcrumb } from "@/lib/seo";
 
-export const metadata: Metadata = {
+const CONTACT_DESCRIPTION =
+  "Talk to NaturalHerbs, India HQ in Faridabad, Canada office in Cambridge, WhatsApp replies, and enquiries within 24 hours. Request quotes, samples, COA or MSDS.";
+
+export const metadata: Metadata = pageMetadata({
   title: "Contact Us, Wholesale Herbal Enquiries, Samples & COA",
-  description:
-    "Talk to NaturalHerbs, India HQ in Faridabad, Canada office in Cambridge, WhatsApp replies, and enquiries within 24 hours. Request quotes, samples, COA or MSDS.",
-  alternates: { canonical: `${SITE_URL}/contact` },
-};
+  description: CONTACT_DESCRIPTION,
+  path: "/contact",
+});
 
 const CONTACT_SCHEMA = {
   "@context": "https://schema.org",
@@ -19,7 +21,7 @@ const CONTACT_SCHEMA = {
   "@id": `${SITE_URL}/contact#webpage`,
   url: `${SITE_URL}/contact`,
   name: "Contact NaturalHerbs",
-  description: SEO_SUMMARY,
+  description: CONTACT_DESCRIPTION,
   about: { "@id": `${SITE_URL}/#organization` },
   mainEntity: {
     "@type": "WholesaleStore",

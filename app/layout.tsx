@@ -7,7 +7,12 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import ScrollTop from "@/components/ScrollTop";
 import JsonLd from "@/components/JsonLd";
+import Analytics from "@/components/Analytics";
+import AnalyticsEvents from "@/components/AnalyticsEvents";
 import { siteGraph, SITE_URL, SITE_NAME, SEO_SUMMARY } from "@/lib/seo";
+
+const GOOGLE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION;
+const BING_VERIFICATION = process.env.BING_SITE_VERIFICATION;
 
 const KEYWORDS = [
   "herbal extracts manufacturer India",
@@ -38,6 +43,12 @@ export const metadata: Metadata = {
   creator: "NaturalHerbs",
   publisher: "NaturalHerbs",
   category: "Health & Wellness",
+  applicationName: SITE_NAME,
+  manifest: "/manifest.webmanifest",
+  verification: {
+    ...(GOOGLE_VERIFICATION ? { google: GOOGLE_VERIFICATION } : {}),
+    ...(BING_VERIFICATION ? { other: { "msvalidate.01": BING_VERIFICATION } } : {}),
+  },
   robots: {
     index: true,
     follow: true,
@@ -96,6 +107,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <WhatsAppFloat />
           <ScrollTop />
         </SmoothScroll>
+        <Analytics />
+        <AnalyticsEvents />
       </body>
     </html>
   );

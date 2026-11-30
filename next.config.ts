@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "X-DNS-Prefetch-Control", value: "on" },
           {
             key: "Strict-Transport-Security",
@@ -43,6 +44,20 @@ const nextConfig: NextConfig = {
       {
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
         source: "/logo-mark.png",
+      },
+      {
+        // Brand media keeps stable filenames, so use a moderate max-age (not
+        // immutable) to allow updates.
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" },
+        ],
+        source: "/logo.jpg",
+      },
+      {
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" },
+        ],
+        source: "/rochya.jpg",
       },
     ];
   },

@@ -2,9 +2,14 @@
 /*  SEO core, structured data (schema.org) + shared constants          */
 /* ------------------------------------------------------------------ */
 
+import type { Metadata } from "next";
 import { EXTRACTS, RAW_HERBS, OILS, SOAPNUT_CONCENTRATES, BRAND } from "./data";
 
-export const SITE_URL = "https://natural-herbs.in";
+/** Single source of truth for the public URL. Set NEXT_PUBLIC_SITE_URL in the
+ *  deployment environment; the fallback keeps local builds working. */
+const RAW_SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://natural-herbs.in").trim();
+export const SITE_URL = RAW_SITE_URL.replace(/\/+$/, "");
+export const SITE_HOST = new URL(SITE_URL).host;
 export const SITE_NAME = "NaturalHerbs India";
 
 type Json = Record<string, unknown>;
@@ -17,8 +22,6 @@ export function toJsonLd(data: Json | Json[]): string {
 /* ------------------------- site-wide graph ------------------------- */
 
 export function siteGraph(): Json[] {
-  const elo = "https://schema.org";
-
   return [
     {
       "@type": "Organization",
@@ -72,6 +75,15 @@ export function siteGraph(): Json[] {
       publisher: { "@id": `${SITE_URL}/#organization` },
       inLanguage: "en",
       copyrightYear: new Date().getFullYear(),
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#director`,
+      name: "Rochya Singh",
+      jobTitle: "Director",
+      worksFor: { "@id": `${SITE_URL}/#organization` },
+      url: `${SITE_URL}/contact`,
+      sameAs: ["https://www.linkedin.com/in/rochya-singh-132000305"],
     },
     {
       "@type": "LocalBusiness",
@@ -133,6 +145,53 @@ export function siteGraph(): Json[] {
   ];
 }
 
+/* --------------------------- page metadata ------------------------- */
+
+/**
+ * Shared per-page metadata. Fixes Open Graph / Twitter inheriting the home
+ * copy. The file-based `app/opengraph-image.png` is still attached by Next.
+ */
+export function pageMetadata({
+  title,
+  description,
+  path = "",
+  type = "website",
+}: {
+  title: string;
+  description: string;
+  path?: string;
+  type?: "website" | "article";
+}): Metadata {
+  const url = `${SITE_URL}${path}`;
+  const fullTitle = `${title}, ${SITE_NAME}`;
+  const image = {
+    url: `${SITE_URL}/opengraph-image.png`,
+    width: 1200,
+    height: 630,
+    alt: fullTitle,
+  };
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type,
+      siteName: SITE_NAME,
+      title: fullTitle,
+      description,
+      url,
+      locale: "en_IN",
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      images: [image.url],
+    },
+  };
+}
+
 /* --------------------------- breadcrumbs --------------------------- */
 
 export function breadcrumb(items: Array<{ name: string; path: string }>): Json {
@@ -153,14 +212,19 @@ export function breadcrumb(items: Array<{ name: string; path: string }>): Json {
 
 /* ----------------------- product ItemLists ------------------------- */
 
-function listItems(names: string[], path: string) {
-  return names.map((name, i) => ({
+type CatalogItem = { name: string; description?: string; image?: string };
+
+function listItems(items: CatalogItem[], path: string) {
+  const category = path.split("/").filter(Boolean).pop() as string;
+  return items.map((item, i) => ({
     "@type": "ListItem",
     position: i + 1,
     item: {
       "@type": "Product",
-      name,
-      category: path.split("/").filter(Boolean).pop() as string,
+      name: item.name,
+      ...(item.description ? { description: item.description } : {}),
+      ...(item.image ? { image: item.image } : {}),
+      category,
       url: `${SITE_URL}${path}`,
       brand: { "@type": "Brand", name: BRAND.name },
       manufacturer: { "@id": `${SITE_URL}/#organization` },
@@ -173,32 +237,89 @@ export function itemBuilder(page: "extracts" | "raw-herbs" | "oils" | "soapnuts"
     extracts: {
       path: "/herbal-extracts",
       name: "Botanical Extracts Catalog",
-      names: EXTRACTS.map((e) => `${e.name} Extract`),
+      items: EXTRACTS.map((e) => ({
+        name: `${e.name} Extract`,
+        description: `${e.actives}. ${e.benefit}.`,
+      })),
     },
     "raw-herbs": {
       path: "/raw-herbs",
       name: "Raw Herbs Catalog",
-      names: RAW_HERBS.map((h) => h.name),
+      items: RAW_HERBS.map((h) => ({ name: h.name, description: h.copy })),
     },
     oils: {
       path: "/oils",
       name: "Essential Oils Catalog",
-      names: OILS.map((o) => o.name),
+      items: OILS.map((o) => ({ name: o.name, description: o.note })),
     },
     soapnuts: {
       path: "/soapnuts",
       name: "Soapnut Product Catalog",
-      names: SOAPNUT_CONCENTRATES.map((c) => c.title),
+      items: SOAPNUT_CONCENTRATES.map((c) => ({
+        name: c.title,
+        description: c.copy,
+        image: c.img,
+      })),
     },
   } as const;
   const m = maps[page];
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
+    "@id": `${SITE_URL}${m.path}#itemlist`,
     name: m.name,
     url: `${SITE_URL}${m.path}`,
-    numberOfItems: m.names.length,
-    itemListElement: listItems(m.names, m.path),
+    numberOfItems: m.items.length,
+    itemListElement: listItems(m.items as CatalogItem[], m.path),
+  };
+}
+
+/* --------------------- collection / web pages ---------------------- */
+
+export function collectionPage({
+  name,
+  description,
+  path,
+  itemListPath,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  itemListPath?: string;
+}): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${SITE_URL}${path}#webpage`,
+    url: `${SITE_URL}${path}`,
+    name,
+    description,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": `${SITE_URL}/#organization` },
+    ...(itemListPath ? { mainEntity: { "@id": `${SITE_URL}${itemListPath}#itemlist` } } : {}),
+  };
+}
+
+export function webPage({
+  name,
+  description,
+  path,
+  type = "WebPage",
+}: {
+  name: string;
+  description: string;
+  path: string;
+  type?: "WebPage" | "AboutPage" | "ContactPage";
+}): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${SITE_URL}${path}#webpage`,
+    url: `${SITE_URL}${path}`,
+    name,
+    description,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": `${SITE_URL}/#organization` },
   };
 }
 

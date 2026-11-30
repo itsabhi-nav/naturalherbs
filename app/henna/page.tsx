@@ -5,14 +5,14 @@ import SmartImage from "@/components/SmartImage";
 import SectionHeading from "@/components/SectionHeading";
 import CtaBand from "@/components/CtaBand";
 import JsonLd from "@/components/JsonLd";
-import { SITE_URL, breadcrumb } from "@/lib/seo";
+import { breadcrumb, pageMetadata, webPage } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Henna & Indigo Powder Export, Natural Hair Colour",
   description:
-    "Herbal henna with deep, long-lasting colour, conditioning, strengthening, chemical-free. Plus premium Indigo powder exported to renowned brands worldwide, natural hair dye supplier India.",
-  alternates: { canonical: `${SITE_URL}/henna` },
-};
+    "Herbal henna with deep, long-lasting colour that conditions and strengthens hair, plus premium indigo powder for natural hair dye, exported worldwide.",
+  path: "/henna",
+});
 
 const HENNA_FEATURES = [
   { t: "Deep, long-lasting colour", c: "Rich release that holds wash after wash." },
@@ -26,6 +26,15 @@ export default function HennaPage() {
   return (
     <>
       <JsonLd id="ld-henna-bc" data={breadcrumb([{ name: "Henna & Indigo", path: "/henna" }])} />
+      <JsonLd
+        id="ld-henna-page"
+        data={webPage({
+          name: "Henna & Indigo Powder Export",
+          description:
+            "Natural herbal henna and indigo powder for deep, long-lasting hair colour.",
+          path: "/henna",
+        })}
+      />
       <PageHero
         eyebrow="Henna"
         title="Herbal henna & indigo"

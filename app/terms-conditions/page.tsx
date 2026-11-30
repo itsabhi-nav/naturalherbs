@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { TERMS } from "@/lib/data";
-import { SITE_URL } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions",
-  description: "Order, pricing, payment, shipping and refund terms for NaturalHerbs Global exports.",
-  alternates: { canonical: `${SITE_URL}/terms-conditions` },
+  ...pageMetadata({
+    title: "Terms & Conditions",
+    description: "Order, pricing, payment, shipping and refund terms for NaturalHerbs Global exports.",
+    path: "/terms-conditions",
+  }),
   robots: { index: false, follow: true },
 };
 
