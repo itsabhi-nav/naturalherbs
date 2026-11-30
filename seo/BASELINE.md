@@ -4,7 +4,7 @@
 **Framework:** Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4
 **Rendering:** Static generation (SSG) for all public pages
 **Hosting hint:** Vercel (README + `.env.example`); no `netlify.toml` in repo
-**Domain:** `https://natural-herbs.in` (from existing canonical + `.env.example`)
+**Domain:** `https://mynaturalherbs.com` (confirmed live 2026-12-01)
 
 ## Pre-change state (before this SEO work)
 

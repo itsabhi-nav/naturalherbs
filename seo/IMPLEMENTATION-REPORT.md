@@ -83,7 +83,7 @@ No `FAQPage`, `HowTo`, `Review`, `AggregateRating`, price or certification schem
 
 ## 6. Risks and things to watch
 
-- The domain is assumed to be `https://natural-herbs.in`. If it changes, set `NEXT_PUBLIC_SITE_URL` before launch; changing after indexing requires 301s.
+- The domain is confirmed live at `https://mynaturalherbs.com` (canonical, sitemap, robots verified 2026-12-01). If it ever changes, set `NEXT_PUBLIC_SITE_URL` before launch; changing after indexing requires 301s.
 - `terms-conditions` is `noindex` but still linked in the footer; that is intentional (users need it, search engines don't).
 - `SmartImage` falls back to `picsum.photos` if an Unsplash image fails. That keeps layout stable but can show a random image; replacing stock with real photos is recommended.
 - `npm audit` reports 2 dependency vulnerabilities (pre-existing, unrelated to this work).

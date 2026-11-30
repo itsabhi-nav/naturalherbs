@@ -7,7 +7,7 @@ import { EXTRACTS, RAW_HERBS, OILS, SOAPNUT_CONCENTRATES, BRAND } from "./data";
 
 /** Single source of truth for the public URL. Set NEXT_PUBLIC_SITE_URL in the
  *  deployment environment; the fallback keeps local builds working. */
-const RAW_SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://natural-herbs.in").trim();
+const RAW_SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://mynaturalherbs.com").trim();
 export const SITE_URL = RAW_SITE_URL.replace(/\/+$/, "");
 export const SITE_HOST = new URL(SITE_URL).host;
 export const SITE_NAME = "NaturalHerbs India";

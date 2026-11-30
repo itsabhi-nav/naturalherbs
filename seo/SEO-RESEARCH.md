@@ -56,7 +56,7 @@ NaturalHerbs supplies botanical raw materials and standardized extracts to brand
 
 | Source | Retrieved | Confidence | Used for |
 |---|---|---|---|
-| `natural-herbs.in` public pages (via repo content + SERP snippet) | 2026-12-01 | High | Business facts, product catalog |
+| `mynaturalherbs.com` public pages (via repo content + SERP snippet) | 2026-12-01 | High | Business facts, product catalog |
 | Public SERP results for "herbal extracts manufacturer exporter India" | 2026-12-01 | Medium | Competitor set |
 | Public SERP results for "soapnut exporter India" | 2026-12-01 | Medium | Competitor set |
 | Codebase (`lib/`, `app/`, `components/`) | 2026-12-01 | High | Technical audit |
@@ -64,5 +64,5 @@ NaturalHerbs supplies botanical raw materials and standardized extracts to brand
 ## 7. Limitations
 
 - No keyword volumes, difficulty, CPC, traffic, ranking or backlink data. All such values are `UNAVAILABLE`.
-- The real production domain and hosting account were not confirmed beyond `https://natural-herbs.in` and the Vercel hint in the README.
+- The production domain is confirmed as `https://mynaturalherbs.com` (live canonical/sitemap verified 2026-12-01). Hosting account access was not available.
 - Certifications, prices and customer logos are not shown on the site, so no claims were added.

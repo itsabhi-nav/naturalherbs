@@ -3,16 +3,14 @@
 **Date:** 2026-12-01
 These steps need account access or human approval. Nothing here is claimed as done.
 
-## 1. Confirm the production domain (P0)
+## 1. Production domain (P0 — confirmed)
 
-The code falls back to `https://natural-herbs.in` and `.env.example` uses it. If the live domain is different (for example a Vercel preview domain or a new brand domain), set it before launch:
+The production domain is **`https://mynaturalherbs.com`** and is already live. Canonical tags, `sitemap.xml`, `robots.txt` and OG image URLs all use it.
 
 1. Vercel → Project → Settings → Environment Variables.
-2. Add `NEXT_PUBLIC_SITE_URL = https://your-real-domain.com` (no trailing slash).
-3. Redeploy.
-4. Verify canonical tags, `sitemap.xml`, `robots.txt` and OG image URLs all use the new domain.
-
-Do not change the domain after launch without adding 301 redirects for every old URL.
+2. Confirm `NEXT_PUBLIC_SITE_URL = https://mynaturalherbs.com` (no trailing slash).
+3. Redeploy only if the value was missing or different.
+4. Do not change the domain after indexing without adding 301 redirects for every old URL.
 
 ## 2. Google Search Console (P0)
 
@@ -21,7 +19,7 @@ Do not change the domain after launch without adding 301 redirects for every old
 3. Verify with a DNS TXT record (preferred), or copy the HTML tag into `GOOGLE_SITE_VERIFICATION` in Vercel env and redeploy.
 4. **Indexing → Sitemaps →** submit `sitemap.xml`.
 5. **URL Inspection →** request indexing for:
-   - `https://natural-herbs.in/`
+   - `https://mynaturalherbs.com/`
    - `/herbal-extracts`
    - `/soapnuts`
    - `/raw-herbs`

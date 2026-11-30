@@ -12,8 +12,8 @@ Every assumption, default and judgment call made during the SEO work is recorded
 
 | # | Decision | Default chosen | Reason |
 |---|---|---|---|
-| D1 | Site URL source | `NEXT_PUBLIC_SITE_URL` env, fallback `https://natural-herbs.in` | Avoid hardcoded domains; one change updates canonical, sitemap, OG |
-| D2 | Production domain | `https://natural-herbs.in` | Existing canonical + `.env.example`; not independently confirmed with owner |
+| D1 | Site URL source | `NEXT_PUBLIC_SITE_URL` env, fallback `https://mynaturalherbs.com` | Avoid hardcoded domains; one change updates canonical, sitemap, OG |
+| D2 | Production domain | `https://mynaturalherbs.com` | Confirmed by owner; live canonical, sitemap and robots verified 2026-12-01 |
 | D3 | Languages | English only | Site content is single-language; no hreflang added |
 | D4 | Default `x-default` | Not applicable | Single-language site |
 | D5 | AI crawler policy | Allow search + retrieval agents; training crawlers follow wildcard default | No owner preference given; documented as reversible |

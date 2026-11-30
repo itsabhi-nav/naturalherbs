@@ -13,7 +13,7 @@ Priority: P0 (blocks indexing / high impact, low effort) → P3 (nice to have)
 | T03 | 2 | hreflang | P0 | — | — | Not applicable | — | Single-language site (`en`) |
 | T04 | 2 | XML sitemap with only canonical, indexable URLs | P0 | H | L | Completed | `app/sitemap.ts` | 7 URLs; `/terms-conditions` (noindex) excluded |
 | T05 | 2 | Honest `lastmod` | P1 | M | L | Completed | `app/sitemap.ts` | Omitted; no reliable per-page dates exist |
-| T06 | 2 | robots.txt valid + sitemap ref + `Host` | P0 | H | L | Completed | `app/robots.ts` | `Host: natural-herbs.in` |
+| T06 | 2 | robots.txt valid + sitemap ref + `Host` | P0 | H | L | Completed | `app/robots.ts` | `Host: mynaturalherbs.com` |
 | T07 | 2 | AI crawler policy | P1 | M | L | Completed | `app/robots.ts` | Search + retrieval allowed; training left as owner decision |
 | T08 | 2 | Web app manifest | P2 | L | L | Completed | `app/manifest.ts` + layout link | |
 | T09 | 2 | llms.txt | P2 | L | L | Completed | `app/llms.txt/route.ts` | Optional convention; not a ranking signal |
