@@ -9,9 +9,9 @@ import { SOAPNUT_SERVICES, SOAPNUT_CONCENTRATES, SOAPNUT_LEGACY } from "@/lib/da
 import { breadcrumb, itemBuilder, pageMetadata, collectionPage } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Soapnuts Export, Bulk Shells, Liquid Extract & Custom Packing",
+  title: "Bulk Soapnuts (Reetha) & Liquid Extract",
   description:
-    "Sustainable soapnut solutions since 2005: bulk shells, liquid extracts and custom packing, with 90% buyer retention. Organic soapnut exporter from India.",
+    "Bulk reetha (soapnut) shells, liquid extracts and custom packing from India. Ask NaturalHerbs for a sample, specification, COA or wholesale quote.",
   path: "/soapnuts",
 });
 
@@ -40,13 +40,12 @@ export default function SoapnutsPage() {
           description:
             "Bulk soapnut shells, liquid extracts and custom packing for global businesses.",
           path: "/soapnuts",
-          itemListPath: "/soapnuts",
         })}
       />
       <PageHero
         eyebrow="Soapnuts Export"
-        title="Sustainable soapnut solutions"
-        copy="Since 2005 we've been a leading soapnut exporter, delivering best-in-class solutions to bulk clients worldwide, with quality, reliability and customer satisfaction at the core."
+        title="Bulk soapnuts (reetha) & extracts"
+        copy="NaturalHerbs exports soapnut shells and reetha extracts from India. Choose bulk Sapindus mukorossi shells, ask about liquid, soft or dry extract, or enquire about custom packing."
       />
 
       {/* Business services */}
@@ -55,7 +54,7 @@ export default function SoapnutsPage() {
           <Reveal className="mb-10 md:mb-14">
             <p className="eyebrow mb-4">Business services</p>
             <h2 className="max-w-2xl text-3xl font-bold leading-[1.1] tracking-tight md:text-5xl">
-              What we ship, <span className="gold-text">at scale</span>
+              Soapnut products <span className="gold-text">in bulk</span>
             </h2>
           </Reveal>
           <div className="grid gap-5 md:grid-cols-3">
@@ -65,7 +64,7 @@ export default function SoapnutsPage() {
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <SmartImage
                       src={s.img}
-                      alt={s.title}
+                      alt=""
                       fill
                       sizes="(min-width:768px) 33vw, 100vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -94,13 +93,14 @@ export default function SoapnutsPage() {
             <Reveal>
               <div>
                 <p className="eyebrow mb-4">About us</p>
-                <h3 className="mb-4 text-2xl font-bold text-cream md:text-3xl">
-                  Export of soapnut products
-                </h3>
+                <h2 className="mb-4 text-2xl font-bold text-cream md:text-3xl">
+                  Which soapnut format should I request?
+                </h2>
                 <p className="leading-relaxed text-sage">
-                  We are the largest supplier of soapnuts across the globe from India, highest quality organic
-                  certified soapnuts, plus manufacturing of Soapnut Extracts, Reetha, Indian Soapberry,
-                  Saponaria, Washnut, Ritha, Aritha, Sapindus mukorossi & Bale Soapnut since 2005.
+                  Choose shells for resale, repacking or in-house extraction. If you are sourcing an ingredient
+                  for a formulation, tell us whether you need a liquid, soft or dry extract, the intended use
+                  and your target specification. For liquid concentrates, ask what the stated percentage
+                  measures and request the corresponding batch COA before comparing grades.
                 </p>
               </div>
             </Reveal>
@@ -137,7 +137,7 @@ export default function SoapnutsPage() {
                   <div className="relative h-52 overflow-hidden">
                     <SmartImage
                       src={c.img}
-                      alt={c.title}
+                      alt=""
                       fill
                       sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover transition-transform duration-[1.8s] group-hover:scale-110"

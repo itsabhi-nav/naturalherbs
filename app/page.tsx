@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import Hero from "@/components/Hero";
@@ -5,6 +6,8 @@ import Reveal from "@/components/Reveal";
 import SmartImage from "@/components/SmartImage";
 import SectionHeading from "@/components/SectionHeading";
 import CtaBand from "@/components/CtaBand";
+import JsonLd from "@/components/JsonLd";
+import { pageMetadata, SEO_SUMMARY, webPage } from "@/lib/seo";
 import {
   BRAND,
   STATS,
@@ -16,6 +19,13 @@ import {
   DIRECTOR_QUOTE,
   DIRECTOR_PARA,
 } from "@/lib/data";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Bulk Herbal Ingredients Exporter",
+  description: SEO_SUMMARY,
+  path: "/",
+  brandFirst: true,
+});
 
 /* ---------------------------- reuse pieces ---------------------------- */
 
@@ -42,6 +52,10 @@ const GLOBE_MARKETS = ["USA", "Europe", "UK", "Japan", "UAE", "Australia"];
 export default function HomePage() {
   return (
     <>
+      <JsonLd
+        id="ld-home-page"
+        data={webPage({ name: "NaturalHerbs India", description: SEO_SUMMARY, path: "/" })}
+      />
       <Hero />
 
       {/* ------------------------------ ABOUT ------------------------------ */}

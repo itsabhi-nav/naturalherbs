@@ -57,7 +57,7 @@ export default function Hero() {
           {/* ---------------- text ---------------- */}
           <div>
             <motion.p
-              initial={{ opacity: 0, y: 16 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease, delay: 0.1 }}
               className="eyebrow mb-5 md:mb-6"
@@ -66,7 +66,7 @@ export default function Hero() {
             </motion.p>
 
             <motion.h1
-              initial={{ opacity: 0, y: 26 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease, delay: 0.2 }}
               className="max-w-2xl text-[clamp(2.35rem,6vw,5rem)] font-bold leading-[1.05] tracking-tight"
@@ -81,17 +81,17 @@ export default function Hero() {
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease, delay: 0.35 }}
               className="mt-5 max-w-xl text-[0.95rem] leading-relaxed text-sage md:mt-6 md:text-lg"
             >
-              Authentic herbal solutions for ultimate wellness. Botanical extracts, raw herbs and oils,
-              shipped worldwide with certified purity.
+              Wholesale botanical extracts, raw herbs, essential oils, soapnuts, henna and indigo from India.
+              Explore our range or ask for a sample for your formulation.
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease, delay: 0.5 }}
               className="mt-8 flex flex-wrap gap-4 md:mt-9"
@@ -116,7 +116,7 @@ export default function Hero() {
 
           {/* ---------------- visual ---------------- */}
           <motion.div
-            initial={{ opacity: 0, y: 30, scale: 0.98 }}
+            initial={false}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.9, ease, delay: 0.3 }}
             className="relative mx-auto w-full max-w-md lg:max-w-none"
@@ -129,11 +129,11 @@ export default function Hero() {
             <div className="relative h-[220px] overflow-hidden rounded-2xl border border-fern shadow-[0_24px_60px_-30px_rgba(30,43,34,0.35)] sm:h-[310px] lg:h-[clamp(340px,46vh,500px)]">
               <motion.div style={{ y: imgY, scale: imgScale }} className="absolute inset-0">
                 <SmartImage
-                  src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1600&auto=format&fit=crop"
+                  src="/forest-hero.webp"
                   alt="Deep green forest with soft light"
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  sizes="(max-width: 480px) calc(100vw - 40px), (max-width: 1023px) 448px, 42vw"
                   className="object-cover"
                 />
               </motion.div>
@@ -164,7 +164,7 @@ export default function Hero() {
 
         {/* botanical index — pinned to the bottom of the first screen */}
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.25 }}
           className="border-t border-fern"

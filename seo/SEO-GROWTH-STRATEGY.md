@@ -1,5 +1,18 @@
 # SEO Growth Strategy — NaturalHerbs India
 
+## 30-day roadmap after release
+
+| Window | Work | Status |
+|---|---|---|
+| Days 1–7 | Release and verify Netlify production, add both Search Console properties, record indexing baseline, inventory legacy redirects | Requires external access and approval |
+| Days 8–14 | Compare branded and soapnut URL coverage, evaluate the first buyer-guide impressions, confirm actual lead tracking | Requires external access |
+| Days 15–21 | Prepare verified soapnut grades and a redacted batch-document example, and scope one extract specification update | Requires human approval and owner evidence |
+| Days 22–30 | Compare equivalent query/page periods where data is sufficient, prioritize one buyer-focused content improvement and review outreach targets | Recommended, outreach requires approval |
+
+The lookup surfaced the legacy soapnut result. Index coverage and ranking for the new site remain unknown until Search Console verification. Organic outcomes depend on search engines and on actual buyer usefulness.
+
+---
+
 **Status:** FINAL (supersedes the Stage 1 draft)
 **Date:** 2026-12-01
 

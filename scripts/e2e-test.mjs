@@ -91,10 +91,8 @@ if (burger) {
   await sleep(400);
   await burger.click();
   await sleep(900);
-  const menuOpen = await page.evaluate(() => {
-    const overlay = document.querySelector('[class*="bg-moss/98"], [class*="bg-moss\\/98"]');
-    return !!overlay;
-  });
+  const menuOpen = await page.$eval(burgerSel, (button) => button.getAttribute("aria-expanded") === "true");
+  if (!menuOpen) throw new Error("Mobile navigation did not open");
   console.log("menu overlay open =>", menuOpen);
   const canClose = await page.$(burgerSel);
   const visible = await page.evaluate((sel) => {
@@ -108,15 +106,13 @@ if (burger) {
   await page.screenshot({ path: "/tmp/phone-menu.png" });
   await canClose?.click();
   await sleep(800);
-  const menuClosed = await page.evaluate(() => {
-    const overlay = document.querySelector('[class*="bg-moss/98"], [class*="bg-moss\\/98"]');
-    return !overlay;
-  });
+  const menuClosed = await page.$eval(burgerSel, (button) => button.getAttribute("aria-expanded") === "false");
+  if (!menuClosed) throw new Error("Mobile navigation did not close");
   console.log("menu closes via X =>", menuClosed);
 } else console.log("burger NOT FOUND");
 
 console.log("\n== 5. OTHER PAGES LOAD ==");
-for (const p of ["/herbal-extracts", "/raw-herbs", "/oils", "/soapnuts", "/henna", "/contact", "/terms-conditions"]) {
+for (const p of ["/herbal-extracts", "/raw-herbs", "/oils", "/soapnuts", "/henna", "/contact", "/buyer-guide", "/terms-conditions"]) {
   const t = Date.now();
   await page.goto(BASE + p, { waitUntil: "domcontentloaded", timeout: 30000 });
   await sleep(1200);

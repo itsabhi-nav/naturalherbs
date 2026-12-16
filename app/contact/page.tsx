@@ -1,52 +1,27 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
 import { BRAND } from "@/lib/data";
-import { SITE_URL, pageMetadata, breadcrumb } from "@/lib/seo";
+import { pageMetadata, breadcrumb, webPage } from "@/lib/seo";
 
 const CONTACT_DESCRIPTION =
-  "Talk to NaturalHerbs, India HQ in Faridabad, Canada office in Cambridge, WhatsApp replies, and enquiries within 24 hours. Request quotes, samples, COA or MSDS.";
+  "Contact NaturalHerbs in Faridabad, India, or Cambridge, Canada. Request a wholesale quote, product sample, certificate of analysis or safety data sheet.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Us, Wholesale Herbal Enquiries, Samples & COA",
+  title: "Contact, Quotes & Samples",
   description: CONTACT_DESCRIPTION,
   path: "/contact",
 });
 
-const CONTACT_SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "ContactPage",
-  "@id": `${SITE_URL}/contact#webpage`,
-  url: `${SITE_URL}/contact`,
+const CONTACT_SCHEMA = webPage({
   name: "Contact NaturalHerbs",
   description: CONTACT_DESCRIPTION,
-  about: { "@id": `${SITE_URL}/#organization` },
-  mainEntity: {
-    "@type": "WholesaleStore",
-    name: "NaturalHerbs",
-    telephone: "+91-8285330983",
-    email: BRAND.email,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "C-9 Dayal Bagh, Dayal Bagh Colony",
-      addressLocality: "Faridabad",
-      addressRegion: "Haryana",
-      addressCountry: "IN",
-    },
-    makesOffer: [
-      "Botanical extracts",
-      "Raw herbs",
-      "Essential oils",
-      "Soapnuts",
-      "Henna & indigo",
-    ].map((name) => ({
-      "@type": "Offer",
-      itemOffered: { "@type": "Product", name },
-    })),
-  },
-};
+  path: "/contact",
+  type: "ContactPage",
+});
 
 const CHANNELS = [
   {
@@ -82,9 +57,13 @@ export default function ContactPage() {
       <JsonLd id="ld-contact-bc" data={breadcrumb([{ name: "Contact", path: "/contact" }])} />
       <PageHero
         eyebrow="Contact us"
-        title="Let’s talk botanicals"
-        copy="Business hours, real people. Reach out for quotes, samples, COA/MSDS or partnership conversations, we usually reply within one business day."
-      />
+        title="Contact NaturalHerbs"
+        copy="Request a wholesale quote, product sample, certificate of analysis (COA) or safety data sheet (SDS/MSDS). Share the product, quantity and destination to help us answer your enquiry."
+      >
+        <Link href="/buyer-guide" className="mt-4 inline-block text-sm text-gold underline underline-offset-4">
+          What to include in a wholesale enquiry
+        </Link>
+      </PageHero>
 
       <section className="py-12 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 md:px-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">

@@ -1,5 +1,23 @@
 # Keyword Research — NaturalHerbs India
 
+## 2026-12-17 priority update
+
+Focus on branded discovery plus buyer-specific commercial searches. In public search samples, bulk reetha pages used both `soapnut` and `reetha`, and specialized extract suppliers used `standardized botanical extracts`. These are verified terms in supplier pages. Demand metrics and ranking remain unavailable.
+
+| Cluster | Buyer query examples | Priority and destination |
+|---|---|---|
+| Brand and exporter | NaturalHerbs India, NaturalHerbs Faridabad, Indian botanical ingredients exporter | P0 home, contact for enquiry intent |
+| Soapnuts | bulk soapnut shells India, reetha liquid extract supplier, Sapindus mukorossi bulk | P1 /soapnuts, strongest product-led focus |
+| Extracts | bulk herbal extracts India, standardized botanical extracts supplier, ashwagandha extract bulk | P1 /herbal-extracts |
+| Raw herbs | raw herbs exporter India, whole ashwagandha root wholesale, moringa powder supplier | P2 /raw-herbs |
+| Oils | bulk essential oils from India, peppermint oil wholesale, vetiver oil supplier | P2 /oils |
+| Hair colour | bulk henna powder India, indigo powder exporter, Lawsonia inermis wholesale | P2 /henna |
+| Documentation | botanical ingredients sourcing checklist, COA vs SDS for herbal ingredients | P2 /buyer-guide |
+
+No separate translated page is justified today. Reetha, ritha and aritha are useful product-language variants observed in the existing content and public supplier material. [Sunita Exports](https://www.sunitaexports.com/products/herbs-botanicals/reetha-soapnut/) · [Sabinsa](https://sabinsa.com/product/standardized-phyto-extracts)
+
+---
+
 **Date:** 2026-12-01
 **Data tier:** B (live SERPs only)
 **Volume / difficulty / CPC:** `UNAVAILABLE` — no keyword tool or Search Console access. Nothing below is presented as a measured metric.

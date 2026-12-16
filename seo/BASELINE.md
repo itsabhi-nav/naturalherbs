@@ -3,7 +3,7 @@
 **Captured:** 2026-12-01
 **Framework:** Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4
 **Rendering:** Static generation (SSG) for all public pages
-**Hosting hint:** Vercel (README + `.env.example`); no `netlify.toml` in repo
+**Historical hosting assumption:** Vercel. The 2026-12-17 public production response identifies Netlify.
 **Domain:** `https://mynaturalherbs.com` (confirmed live 2026-12-01)
 
 ## Pre-change state (before this SEO work)
@@ -60,3 +60,10 @@
 
 - No Search Console, GA4, Bing, Ahrefs/Semrush, Lighthouse CI or CrUX access.
 - All keyword volumes, difficulty, traffic and backlink figures are `UNAVAILABLE`.
+
+## 2026-12-17 baseline before edits
+
+- Live home, five catalogs, contact and terms returned 200. Missing route returned 404. HTTP, www and one trailing-slash sample resolved to the canonical HTTPS path in one redirect each.
+- The live sitemap contained seven indexable routes. The live terms tag said noindex. The homepage and all interior page H1s had opacity 0 in initial HTML. The shared JSON-LD array lacked a schema.org context.
+- The original baseline build passed. Chrome confirmed homepage and soapnut H1 computed opacity 0 with JavaScript disabled on both 390px and 1440px viewports.
+- Local lab LCP on the homepage was 4.39 s mobile and 1.85 s desktop. Soapnuts measured 0.75 s and 2.32 s respectively. CLS measured 0 in these four runs. Single local observations, with cold image state and no controlled network profile.

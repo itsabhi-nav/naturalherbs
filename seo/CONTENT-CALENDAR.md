@@ -1,5 +1,11 @@
 # Content Calendar — NaturalHerbs India
 
+## 2026-12-17 refresh
+
+The sourcing guide is implemented locally at `/buyer-guide`. After release, use it as the documentation hub. Week 2 priority is `/soapnuts` with owner-approved grade, packing and assay details for procurement managers. Week 3 priority is one high-intent extract, with confirmed plant part, actives and assay, linked from `/herbal-extracts`. Week 4 review should prioritize existing pages only when there is a documented gap, verified product change or enough search/lead evidence to justify it.
+
+---
+
 **Date:** 2026-12-01
 **Rule:** publish only when the content is accurate, original and useful. No filler.
 

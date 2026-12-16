@@ -1,5 +1,14 @@
 # Content Gap Analysis — NaturalHerbs India
 
+## 2026-12-17 implementation and next evidence
+
+- Completed locally: one buyer guide covering quote requirements, samples and the difference between COA and SDS. It links to each product catalog and is discoverable from contact and the footer.
+- Completed locally: soapnut format-selection answer, wholesale content for extracts, herbs and oils, and clearer bulk henna/indigo positioning.
+- Requires human approval: publish actual grade-specific assays, method, product photography and redacted specification examples, then consider a dedicated reetha liquid extract page if it can serve distinct intent and have enough original data.
+- Recommended: prioritize specification updates using incoming enquiries and Search Console queries. Keep the existing foxnut enquiry path until the owner confirms enough product information for a distinct page.
+
+---
+
 **Date:** 2026-12-01
 **Rule:** only recommend pages that are genuinely useful and non-duplicative. Nothing here was auto-published.
 
@@ -55,4 +64,4 @@ Each guide must link to the matching catalog page and must not duplicate its int
 - Queries landing on catalog pages that are not the primary keyword.
 - Pages with impressions but low CTR (title/description opportunity).
 - AI referral traffic to catalog pages.
-- Enquiry rate per page (GA4 event `contact_submit`).
+- Email draft rate per page (GA4 event `enquiry_email_draft`).

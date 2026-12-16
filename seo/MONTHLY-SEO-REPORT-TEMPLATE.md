@@ -48,7 +48,7 @@
 
 | Event | Count | Notes |
 |---|---|---|
-| `contact_submit` | n/a | Primary conversion |
+| `enquiry_email_draft` | n/a | Email draft opened (intent signal) |
 | `whatsapp_click` | n/a | |
 | `email_click` | n/a | |
 | `phone_click` | n/a | |

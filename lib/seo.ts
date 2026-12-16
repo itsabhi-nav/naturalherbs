@@ -7,28 +7,37 @@ import { EXTRACTS, RAW_HERBS, OILS, SOAPNUT_CONCENTRATES, BRAND } from "./data";
 
 /** Single source of truth for the public URL. Set NEXT_PUBLIC_SITE_URL in the
  *  deployment environment; the fallback keeps local builds working. */
-const RAW_SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://mynaturalherbs.com").trim();
-export const SITE_URL = RAW_SITE_URL.replace(/\/+$/, "");
-export const SITE_HOST = new URL(SITE_URL).host;
+const configuredOrigin = new URL(
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://mynaturalherbs.com",
+);
+
+if (
+  !["https:", "http:"].includes(configuredOrigin.protocol) ||
+  configuredOrigin.pathname !== "/" ||
+  configuredOrigin.search ||
+  configuredOrigin.hash ||
+  configuredOrigin.username ||
+  configuredOrigin.password
+) {
+  throw new Error("NEXT_PUBLIC_SITE_URL must be an HTTP(S) origin without credentials, a path, query or fragment.");
+}
+
+export const SITE_URL = configuredOrigin.origin;
+export const HOME_URL = `${SITE_URL}/`;
 export const SITE_NAME = "NaturalHerbs India";
 
 type Json = Record<string, unknown>;
 
-/** Render any schema graph as safe JSON. */
-export function toJsonLd(data: Json | Json[]): string {
-  return JSON.stringify(data).replace(/</g, "\\u003c");
-}
-
 /* ------------------------- site-wide graph ------------------------- */
 
-export function siteGraph(): Json[] {
-  return [
+export function siteGraph(): Json {
+  const graph = [
     {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
       name: BRAND.name,
       alternateName: SITE_NAME,
-      url: SITE_URL,
+      url: HOME_URL,
       logo: {
         "@type": "ImageObject",
         url: `${SITE_URL}/logo.jpg`,
@@ -37,7 +46,11 @@ export function siteGraph(): Json[] {
       },
       slogan: BRAND.tagline,
       foundingDate: "2005",
-      sameAs: BRAND.socials.map((s) => s.href),
+      sameAs: BRAND.socials.filter(({ label }) => label === "Instagram" || label === "Facebook").map(({ href }) => href),
+      location: [
+        { "@id": `${SITE_URL}/#hq-india` },
+        { "@id": `${SITE_URL}/#office-canada` },
+      ],
       address: {
         "@type": "PostalAddress",
         streetAddress: "C-9 Dayal Bagh, Dayal Bagh Colony",
@@ -49,7 +62,7 @@ export function siteGraph(): Json[] {
       contactPoint: [
         {
           "@type": "ContactPoint",
-          telephone: "+91-8285330983",
+          telephone: BRAND.phoneIndiaHref.slice(4),
           contactType: "sales",
           email: BRAND.email,
           areaServed: "Worldwide",
@@ -57,7 +70,7 @@ export function siteGraph(): Json[] {
         },
         {
           "@type": "ContactPoint",
-          telephone: "+1-437-577-7874",
+          telephone: BRAND.phoneCanadaHref.slice(4),
           contactType: "customer support",
           email: BRAND.emailCanada,
           areaServed: ["CA", "US"],
@@ -68,32 +81,29 @@ export function siteGraph(): Json[] {
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
-      url: SITE_URL,
+      url: HOME_URL,
       name: SITE_NAME,
-      description:
-        "Botanical extracts, raw herbs, soapnuts, henna and essential oils, exported to 80+ countries since 2005.",
+      description: SEO_SUMMARY,
       publisher: { "@id": `${SITE_URL}/#organization` },
       inLanguage: "en",
-      copyrightYear: new Date().getFullYear(),
     },
     {
       "@type": "Person",
       "@id": `${SITE_URL}/#director`,
       name: "Rochya Singh",
       jobTitle: "Director",
+      image: `${SITE_URL}/rochya.jpg`,
       worksFor: { "@id": `${SITE_URL}/#organization` },
       url: `${SITE_URL}/contact`,
       sameAs: ["https://www.linkedin.com/in/rochya-singh-132000305"],
     },
     {
-      "@type": "LocalBusiness",
+      "@type": "Place",
       "@id": `${SITE_URL}/#hq-india`,
       name: "NaturalHerbs, India Headquarters",
       image: `${SITE_URL}/logo.jpg`,
-      url: SITE_URL,
-      telephone: "+91-8285330983",
-      email: BRAND.email,
-      parentOrganization: { "@id": `${SITE_URL}/#organization` },
+      url: HOME_URL,
+      telephone: BRAND.phoneIndiaHref.slice(4),
       address: {
         "@type": "PostalAddress",
         streetAddress: "C-9 Dayal Bagh, Dayal Bagh Colony",
@@ -110,14 +120,12 @@ export function siteGraph(): Json[] {
       },
     },
     {
-      "@type": "LocalBusiness",
+      "@type": "Place",
       "@id": `${SITE_URL}/#office-canada`,
       name: "NaturalHerbs, Canada Office",
       image: `${SITE_URL}/logo.jpg`,
-      url: SITE_URL,
-      telephone: "+1-437-577-7874",
-      email: BRAND.emailCanada,
-      parentOrganization: { "@id": `${SITE_URL}/#organization` },
+      url: HOME_URL,
+      telephone: BRAND.phoneCanadaHref.slice(4),
       address: {
         "@type": "PostalAddress",
         streetAddress: "205 Dolph St North",
@@ -127,55 +135,38 @@ export function siteGraph(): Json[] {
         addressCountry: "CA",
       },
     },
-    // product collection landing points (strong sitelink targets)
-    {
-      "@type": "CollectionPage",
-      "@id": `${SITE_URL}/#collections`,
-      name: "Herbal product catalog",
-      url: SITE_URL,
-      isPartOf: { "@id": `${SITE_URL}/#website` },
-      hasPart: [
-        `${SITE_URL}/herbal-extracts`,
-        `${SITE_URL}/raw-herbs`,
-        `${SITE_URL}/oils`,
-        `${SITE_URL}/soapnuts`,
-        `${SITE_URL}/henna`,
-      ].map((u) => ({ "@type": "WebPage", url: u })),
-    },
   ];
+
+  return { "@context": "https://schema.org", "@graph": graph };
 }
 
 /* --------------------------- page metadata ------------------------- */
 
-/**
- * Shared per-page metadata. Fixes Open Graph / Twitter inheriting the home
- * copy. The file-based `app/opengraph-image.png` is still attached by Next.
- */
 export function pageMetadata({
   title,
   description,
-  path = "",
-  type = "website",
+  path,
+  brandFirst = false,
 }: {
   title: string;
   description: string;
-  path?: string;
-  type?: "website" | "article";
+  path: string;
+  brandFirst?: boolean;
 }): Metadata {
   const url = `${SITE_URL}${path}`;
-  const fullTitle = `${title}, ${SITE_NAME}`;
+  const fullTitle = brandFirst ? `${SITE_NAME} | ${title}` : `${title} | ${SITE_NAME}`;
   const image = {
     url: `${SITE_URL}/opengraph-image.png`,
     width: 1200,
     height: 630,
-    alt: fullTitle,
+    alt: `${SITE_NAME} brand image`,
   };
   return {
-    title,
+    title: { absolute: fullTitle },
     description,
     alternates: { canonical: url },
     openGraph: {
-      type,
+      type: "website",
       siteName: SITE_NAME,
       title: fullTitle,
       description,
@@ -187,7 +178,7 @@ export function pageMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [image.url],
+      images: [{ url: image.url, alt: image.alt }],
     },
   };
 }
@@ -199,7 +190,7 @@ export function breadcrumb(items: Array<{ name: string; path: string }>): Json {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 1, name: "Home", item: HOME_URL },
       ...items.map((it, i) => ({
         "@type": "ListItem",
         position: i + 2,
@@ -212,65 +203,41 @@ export function breadcrumb(items: Array<{ name: string; path: string }>): Json {
 
 /* ----------------------- product ItemLists ------------------------- */
 
-type CatalogItem = { name: string; description?: string; image?: string };
-
-function listItems(items: CatalogItem[], path: string) {
-  const category = path.split("/").filter(Boolean).pop() as string;
-  return items.map((item, i) => ({
-    "@type": "ListItem",
-    position: i + 1,
-    item: {
-      "@type": "Product",
-      name: item.name,
-      ...(item.description ? { description: item.description } : {}),
-      ...(item.image ? { image: item.image } : {}),
-      category,
-      url: `${SITE_URL}${path}`,
-      brand: { "@type": "Brand", name: BRAND.name },
-      manufacturer: { "@id": `${SITE_URL}/#organization` },
-    },
-  }));
-}
-
 export function itemBuilder(page: "extracts" | "raw-herbs" | "oils" | "soapnuts"): Json {
-  const maps = {
+  const catalogs = {
     extracts: {
       path: "/herbal-extracts",
       name: "Botanical Extracts Catalog",
-      items: EXTRACTS.map((e) => ({
-        name: `${e.name} Extract`,
-        description: `${e.actives}. ${e.benefit}.`,
-      })),
+      items: EXTRACTS.map(({ name }) => name),
     },
     "raw-herbs": {
       path: "/raw-herbs",
       name: "Raw Herbs Catalog",
-      items: RAW_HERBS.map((h) => ({ name: h.name, description: h.copy })),
+      items: RAW_HERBS.map(({ name }) => name),
     },
     oils: {
       path: "/oils",
       name: "Essential Oils Catalog",
-      items: OILS.map((o) => ({ name: o.name, description: o.note })),
+      items: OILS.map(({ name }) => name),
     },
     soapnuts: {
       path: "/soapnuts",
-      name: "Soapnut Product Catalog",
-      items: SOAPNUT_CONCENTRATES.map((c) => ({
-        name: c.title,
-        description: c.copy,
-        image: c.img,
-      })),
+      name: "Soapnut Concentrates",
+      items: SOAPNUT_CONCENTRATES.map(({ title }) => title),
     },
-  } as const;
-  const m = maps[page];
+  };
+  const { path, name, items } = catalogs[page];
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    "@id": `${SITE_URL}${m.path}#itemlist`,
-    name: m.name,
-    url: `${SITE_URL}${m.path}`,
-    numberOfItems: m.items.length,
-    itemListElement: listItems(m.items as CatalogItem[], m.path),
+    "@id": `${SITE_URL}${path}#itemlist`,
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((name, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+    })),
   };
 }
 
@@ -280,12 +247,10 @@ export function collectionPage({
   name,
   description,
   path,
-  itemListPath,
 }: {
   name: string;
   description: string;
   path: string;
-  itemListPath?: string;
 }): Json {
   return {
     "@context": "https://schema.org",
@@ -296,7 +261,7 @@ export function collectionPage({
     description,
     isPartOf: { "@id": `${SITE_URL}/#website` },
     about: { "@id": `${SITE_URL}/#organization` },
-    ...(itemListPath ? { mainEntity: { "@id": `${SITE_URL}${itemListPath}#itemlist` } } : {}),
+    mainEntity: { "@id": `${SITE_URL}${path}#itemlist` },
   };
 }
 
@@ -326,4 +291,4 @@ export function webPage({
 /* -------------------- shared SEO description copy ------------------- */
 
 export const SEO_SUMMARY =
-  "Authentic herbal solutions for ultimate wellness. Botanical extracts, raw herbs, soapnuts, henna and essential oils, exported to 80+ countries since 2005.";
+  "NaturalHerbs supplies bulk botanical extracts, raw herbs, essential oils, soapnuts, henna and indigo from India. Request wholesale quotes or samples.";

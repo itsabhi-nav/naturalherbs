@@ -1,5 +1,17 @@
 # Competitor Analysis — NaturalHerbs India
 
+## Verified competitive observations on 2026-12-17
+
+| Search intent sampled | Page observed | Source-backed opportunity |
+|---|---|---|
+| Bulk reetha liquid extract | [IndoOils](https://www.indooils.com/reetha-liquid-extract-soap) and [Aromavir](https://aromavir.com/herbal-extracts/reetha-soapnut/) | Document species, grade, application, COA/SDS and packing for NaturalHerbs' own grades. |
+| Bulk soapnut shells and export | [Sunita Exports](https://www.sunitaexports.com/products/herbs-botanicals/reetha-soapnut/) | Clarify shell versus concentrate selection and expose confirmed shell sizing or assay, if available. |
+| Standardized botanical extract supply | [Sabinsa](https://sabinsa.com/product/standardized-phyto-extracts) | Product-level active and assay detail helps buyers compare specifications. Prioritize verified high-enquiry extracts. |
+
+Confidence is high for what appears on these pages. Ranking, traffic and link counts remain unavailable. A dedicated Specs/COA asset can support outreach when the owner supplies redacted and approved evidence.
+
+---
+
 **Date:** 2026-12-01
 **Method:** Public SERP observation for core commercial queries. No traffic, ranking, authority or backlink metrics were available. Everything here is qualitative.
 

@@ -20,10 +20,10 @@ export default function AnalyticsEvents() {
       } else if (anchor.hasAttribute("download") || /\.pdf($|\?)/i.test(href)) {
         track("download", { file: href });
       } else if (href.startsWith("mailto:")) {
-        track("email_click", { link_url: href });
+        track("email_click");
       } else if (href.startsWith("tel:")) {
-        track("phone_click", { link_url: href });
-      } else if (/^https?:\/\//.test(href) && !href.includes(window.location.host)) {
+        track("phone_click");
+      } else if (/^https?:\/\//.test(href) && new URL(href).origin !== window.location.origin) {
         track("outbound_click", { link_url: href });
       }
     }

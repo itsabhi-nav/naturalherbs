@@ -20,9 +20,9 @@ export default function ContactForm() {
     const body = encodeURIComponent(
       `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\nProduct interest: ${form.product}\n\n${form.message}`
     );
+    track("enquiry_email_draft", { product: form.product });
     window.location.href = `mailto:${BRAND.email}?subject=${subject}&body=${body}`;
     setStatus("sent");
-    track("contact_submit", { product: form.product });
   };
 
   const field =
@@ -97,7 +97,7 @@ export default function ContactForm() {
             type="submit"
             className="mt-6 inline-flex w-full items-center justify-center gap-3 rounded-full bg-gold py-4 text-sm font-bold text-white transition-colors duration-200 hover:bg-gold-soft"
           >
-            Send enquiry
+            Open email draft
           </button>
           <p className="mt-4 text-center text-xs text-sage">
             Prefer instant answers?{" "}

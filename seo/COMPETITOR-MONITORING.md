@@ -1,5 +1,11 @@
 # Competitor Monitoring — NaturalHerbs India
 
+## 2026-12-17 tracker update
+
+Monthly: review IndoOils and Aromavir for liquid reetha specification changes, Sunita Exports for shell packing and assay coverage, and Sabinsa for extract catalog fields. Record date, URL, observed content change, search intent and relevant follow-up. Use one consistent search location/device for manual observations. Review the legacy domain as a migration source rather than an independent competitor.
+
+---
+
 **Date:** 2026-12-01
 
 ## 1. Why monitor

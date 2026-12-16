@@ -32,7 +32,7 @@
 
 - Add optional `quantity` and `destination` fields.
 - Show a clear success state (already present).
-- Track `contact_submit` with product interest (already wired).
+- Track `enquiry_email_draft` with product interest (already wired).
 - If a backend is added, validate server-side and send an auto-acknowledgement.
 
 ## 5. Trust improvements
@@ -46,7 +46,7 @@
 
 | KPI | Source | Baseline |
 |---|---|---|
-| Enquiry rate (`contact_submit` / sessions) | GA4 | n/a until GA4 is connected |
+| Email draft rate (`enquiry_email_draft` / sessions) | GA4 | n/a until GA4 is connected |
 | WhatsApp clicks | GA4 `whatsapp_click` | n/a |
 | Email/phone clicks | GA4 `email_click`, `phone_click` | n/a |
 | Bounce / engagement | GA4 | n/a |

@@ -224,9 +224,9 @@ export const EXTRACTS: Extract[] = [
   { name: "Trigonella Foenum Graecum", actives: "Saponins 75%", benefit: "Anti Diabetes" },
   { name: "Vitex Negundo", actives: "Flavonoids 5%", benefit: "Tonic, Diuretic" },
   { name: "Vitis Vinifera", actives: "Polyphenols 50%", benefit: "Anti Oxidant" },
-  { name: "Withania Somnifera", actives: "Total Alkaloids 7%", benefit: "Immunomodulator" },
-  { name: "Withania Somnifera", actives: "Withanolides 15%", benefit: "Immunomodulator, Anti Oxidant" },
-  { name: "Zingiber Officinale", actives: "Gingerol 20%", benefit: "Stimulant" },
+  { name: "Ashwagandha (Withania somnifera)", actives: "Total Alkaloids 7%", benefit: "Immunomodulator" },
+  { name: "Ashwagandha (Withania somnifera)", actives: "Withanolides 15%", benefit: "Immunomodulator, Anti Oxidant" },
+  { name: "Ginger (Zingiber officinale)", actives: "Gingerol 20%", benefit: "Stimulant" },
 ];
 
 /* ------------------------------ RAW HERBS ----------------------------- */

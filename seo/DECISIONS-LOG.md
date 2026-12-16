@@ -41,3 +41,15 @@ Every assumption, default and judgment call made during the SEO work is recorded
 - Whether model-training crawlers should stay allowed.
 - Approval for any backlink outreach.
 - Real product photography to replace stock imagery.
+
+## 2026-12-17 follow-up decisions
+
+| Decision | Reason |
+|---|---|
+| Brand plus Indian B2B exporter on home, focused intents on each catalog | Reduce overlap between homepage and extracts, keep copy relevant to wholesale buyers |
+| Use the new Netlify domain as the canonical production target | Observed in the public deployment; old domain reviewed only as possible duplication |
+| Publish the sourcing guide in the local change set | A single page answers recurring buyer questions and connects the five catalogs |
+| Keep Indexable production and add preview/branch noindex headers | Keep public previews out of search while allowing them to render for review |
+| Keep GPTBot disallowed and OAI-SearchBot eligible on public URLs | Matches the explicit prompt and [OpenAI crawler controls](https://developers.openai.com/api/docs/bots) |
+| Use organization and office place entities | Public addresses support contact. Eligibility for customer-facing premises still requires confirmation |
+| Record email draft intent | A mailto handoff provides no evidence of successful delivery |

@@ -8,18 +8,16 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumb, pageMetadata, webPage } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Henna & Indigo Powder Export, Natural Hair Colour",
+  title: "Bulk Henna & Indigo Powder",
   description:
-    "Herbal henna with deep, long-lasting colour that conditions and strengthens hair, plus premium indigo powder for natural hair dye, exported worldwide.",
+    "Source henna (Lawsonia inermis) and indigo (Indigofera tinctoria) powder in bulk from India. Request samples, pack options and export documentation.",
   path: "/henna",
 });
 
 const HENNA_FEATURES = [
-  { t: "Deep, long-lasting colour", c: "Rich release that holds wash after wash." },
-  { t: "Conditions the scalp", c: "A natural conditioner with every application." },
-  { t: "Strengthens hair", c: "Hair feels thicker, smoother, resilient." },
-  { t: "Prevents dandruff", c: "Botanical care that keeps flakes away." },
-  { t: "100% natural", c: "Zero chemicals, safe, pure application." },
+  { t: "Botanical identity", c: "Henna is supplied as Lawsonia inermis powder." },
+  { t: "Hair-colour formulations", c: "Request a sample to evaluate the shade in your own formulation." },
+  { t: "Bulk and private-label enquiries", c: "Tell us your target pack size, quantity and destination." },
 ];
 
 export default function HennaPage() {
@@ -31,14 +29,14 @@ export default function HennaPage() {
         data={webPage({
           name: "Henna & Indigo Powder Export",
           description:
-            "Natural herbal henna and indigo powder for deep, long-lasting hair colour.",
+            "Bulk henna and indigo powder for hair-colour formulations.",
           path: "/henna",
         })}
       />
       <PageHero
         eyebrow="Henna"
-        title="Herbal henna & indigo"
-        copy="NaturalHerbs herbal henna offers deep, long-lasting colour while conditioning the scalp, strengthening hair and preventing dandruff, crafted with 100% natural ingredients for safe, chemical-free application."
+        title="Bulk henna & indigo powder"
+        copy="NaturalHerbs supplies henna and indigo powders from India for hair-colour brands and wholesale buyers. Request samples, bulk packs or private labelling for the botanical you need."
       />
 
       {/* Henna panel */}
@@ -50,7 +48,7 @@ export default function HennaPage() {
                 <div className="relative aspect-[4/3]">
                   <SmartImage
                     src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=1400&auto=format&fit=crop"
-                    alt="Herbal henna leaves"
+                    alt=""
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
@@ -72,7 +70,7 @@ export default function HennaPage() {
               </figure>
             </Reveal>
             <div>
-              <SectionHeading eyebrow="Herbal henna" title={<>Nature's <span className="gold-text">hair dye</span></>} />
+              <SectionHeading eyebrow="Herbal henna" title={<>Henna powder for <span className="gold-text">hair colour</span></>} />
               <div className="mt-10 space-y-3">
                 {HENNA_FEATURES.map((f, i) => (
                   <Reveal key={f.t} delay={i * 0.07}>
@@ -100,11 +98,11 @@ export default function HennaPage() {
         <div className="mx-auto max-w-7xl px-5 md:px-10">
           <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
             <div className="order-2 lg:order-1">
-              <SectionHeading eyebrow="Indigo" title={<>The <span className="gold-text">pioneer</span> of deep blue</>} />
+              <SectionHeading eyebrow="Indigo" title={<>Indigo powder from <span className="gold-text">Indigofera tinctoria</span></>} />
               <Reveal delay={0.2}>
                 <p className="mt-7 max-w-lg text-lg leading-relaxed text-sage">
-                  NaturalHerbs is the ultimate pioneer in exporting the highest quality Indigo Powder to renowned
-                  brands worldwide, with an unmatched commitment to purity and deep, long-lasting colour.
+                  Henna and indigo are different botanical ingredients. Specify which powder you need, any target
+                  mesh or grade, and whether you want a sample before placing a bulk order.
                 </p>
               </Reveal>
               <Reveal delay={0.28}>
@@ -122,7 +120,7 @@ export default function HennaPage() {
                 <div className="relative aspect-[4/3]">
                   <SmartImage
                     src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=1400&auto=format&fit=crop"
-                    alt="Indigo powder"
+                    alt=""
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"

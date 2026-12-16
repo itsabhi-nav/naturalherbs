@@ -29,6 +29,8 @@ export function GET() {
 - [Henna & indigo](${SITE_URL}/henna): natural hair colour and indigo powder.
 - [Contact](${SITE_URL}/contact): quotes, samples, COA and MSDS.
 
+- [Wholesale buyer guide](${SITE_URL}/buyer-guide): sourcing checklist, samples, COA and SDS.
+
 ## Notes
 - Single language: English (en).
 - Canonical domain: ${SITE_URL}

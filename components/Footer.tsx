@@ -55,6 +55,11 @@ export default function Footer() {
                   </li>
                 ))}
                 <li>
+                  <Link href="/buyer-guide" className="text-cream/70 transition-colors hover:text-gold">
+                    Wholesale buyer guide
+                  </Link>
+                </li>
+                <li>
                   <Link href="/terms-conditions" className="text-cream/70 transition-colors hover:text-gold">
                     Terms & Conditions
                   </Link>

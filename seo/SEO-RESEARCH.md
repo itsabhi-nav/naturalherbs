@@ -1,5 +1,17 @@
 # SEO Research — NaturalHerbs India
 
+## Re-audit on 2026-12-17
+
+**Tier B.** Public HTTP crawl and query samples. Verified with high confidence: new site serves seven canonical product, home and contact URLs with HTTP 200, via Netlify. The old site's homepage serves a self-canonical 200, matches the current business phone and has a sitemap for the five matching product categories. The public search sample surfaced the old soapnut page. Google's index coverage, ranking positions, traffic, demand, CPC, difficulty and backlinks are unavailable. Public search samples do not settle indexing status.
+
+The current priority audiences are wholesale brands, formulators and importers sourcing from India, including export buyers. Use English India/export wording across the existing pages. The Faridabad and Cambridge offices support buyer verification and contact rather than city-specific landing pages. Product inquiries, samples and quote requests are the commercial goals.
+
+- Primary opportunity: bulk soapnut shells and reetha liquid extract. Competing supplier pages confirm buyers are served with botanical name, use case, sample options and documentation.
+- Second opportunity: standardized herbal extracts from India. Competitor catalogs show why compound, assay and grade fields matter.
+- Public sources inspected 2026-12-17: [legacy sitemap](https://natural-herbs.in/sitemap.website.xml), [legacy soapnuts](https://natural-herbs.in/soapnuts), [IndoOils Reetha liquid extract](https://www.indooils.com/reetha-liquid-extract-soap), [Sunita Reetha shell exports](https://www.sunitaexports.com/products/herbs-botanicals/reetha-soapnut/) and [Sabinsa standardized extracts](https://sabinsa.com/product/standardized-phyto-extracts).
+
+---
+
 **Date:** 2026-12-01
 **Research tier:** B — live web access (public SERPs and competitor sites), no Search Console / GA4 / Bing / keyword-tool access.
 

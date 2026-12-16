@@ -1,103 +1,51 @@
-# Owner Actions — NaturalHerbs India
+# Owner actions for NaturalHerbs India
 
-**Date:** 2026-12-01
-These steps need account access or human approval. Nothing here is claimed as done.
+Updated 2026-12-17. The public production response identifies Netlify. The legacy domain serves a GoDaddy Website Builder site. The code and copy changes in this audit are local.
 
-## 1. Production domain (P0 — confirmed)
+## 1. Approve the Netlify release and verify both environments
 
-The production domain is **`https://mynaturalherbs.com`** and is already live. Canonical tags, `sitemap.xml`, `robots.txt` and OG image URLs all use it.
+1. Review the changes in a Netlify Deploy Preview. Verify the preview homepage has an `X-Robots-Tag: noindex` header and the title and navigation look right on a phone.
+2. In Netlify → Project configuration → Environment variables, set or confirm `NEXT_PUBLIC_SITE_URL=https://mynaturalherbs.com` for production builds. Keep the canonical production origin for preview builds.
+3. After an approved release, run `python3 scripts/seo-smoke.py https://mynaturalherbs.com`. Check the live homepage returns HTTP 200 without a noindex header and the new sitemap includes the buyer guide. Confirm the public robots response blocks GPTBot and permits OAI-SearchBot on public pages.
 
-1. Vercel → Project → Settings → Environment Variables.
-2. Confirm `NEXT_PUBLIC_SITE_URL = https://mynaturalherbs.com` (no trailing slash).
-3. Redeploy only if the value was missing or different.
-4. Do not change the domain after indexing without adding 301 redirects for every old URL.
+[Netlify deploy contexts](https://docs.netlify.com/deploy/deploy-overview/)
 
-## 2. Google Search Console (P0)
+## 2. Verify Google Search Console and capture a baseline
 
-1. Open [search.google.com/search-console](https://search.google.com/search-console).
-2. **Add property → Domain →** your domain.
-3. Verify with a DNS TXT record (preferred), or copy the HTML tag into `GOOGLE_SITE_VERIFICATION` in Vercel env and redeploy.
-4. **Indexing → Sitemaps →** submit `sitemap.xml`.
-5. **URL Inspection →** request indexing for:
-   - `https://mynaturalherbs.com/`
-   - `/herbal-extracts`
-   - `/soapnuts`
-   - `/raw-herbs`
-   - `/oils`
-   - `/henna`
-   - `/contact`
-6. After 2–3 days check: Pages, Sitemaps, Enhancements (Breadcrumbs, Products), Core Web Vitals.
+1. Add the Domain properties `mynaturalherbs.com` and, if you control it, `natural-herbs.in`. Verify each with the TXT record at its DNS provider.
+2. If using HTML metadata for the new site, pick the **URL prefix** property `https://mynaturalherbs.com/` and put the tag's content value in Netlify's build variable `GOOGLE_SITE_VERIFICATION`. Deploy and verify.
+3. In the new property, submit `https://mynaturalherbs.com/sitemap.xml` under **Sitemaps**.
+4. Inspect home, soapnuts, extracts and the buyer guide first. Record Google-selected canonical, indexed status and any reported exclusion. Use the live test before requesting indexing for priority pages.
+5. Export the last 28 days of queries and pages, split by India and export markets where the sample supports it. Keep that export as the baseline for the monthly report.
 
-## 3. Bing Webmaster Tools (P1)
+[Search Console property types](https://support.google.com/webmasters/answer/34592) · [URL Inspection](https://support.google.com/webmasters/answer/12482179)
 
-1. Open [bing.com/webmasters](https://www.bing.com/webmasters).
-2. **Import from Google Search Console** (one click copies verification + sitemap).
-3. Optional: set `BING_SITE_VERIFICATION` in Vercel env.
+## 3. Consolidate the legacy domain if it has been retired
 
-## 4. Google Analytics 4 (P1)
+The GoDaddy site at `natural-herbs.in` returns 200 and its homepage declares itself canonical. A public result also surfaced its soapnut page. The original site may have shoppers using its store or booking flow, so review store, booking, email and DNS dependencies before retiring it. Preserve any active flows and export the Search Console and backlink landing-page inventory.
 
-1. Create a GA4 property and copy the Measurement ID (`G-XXXXXXXXXX`).
-2. Vercel → Environment Variables → `NEXT_PUBLIC_GA_ID = G-XXXXXXXXXX`.
-3. Redeploy. The loader is already wired; it loads nothing until this exists.
-4. Events already instrumented:
-   - `contact_submit` (form submitted, includes product interest)
-   - `whatsapp_click`
-   - `email_click`
-   - `phone_click`
-   - `outbound_click`
-   - `download`
-5. Mark `contact_submit` as a conversion in GA4.
-6. Add a consent step if legal review (DPDP/GDPR) requires it.
+If you own both domains and want all matching supplier pages moved, serve a direct 301 or 308 on the **old host** for each mapping below. Test both old host aliases and HTTPS, and preserve query parameters where appropriate. Configure path rules in the old hosting layer or an explicitly approved replacement redirect host. Keep existing mail DNS records.
 
-## 5. Google Business Profile (P1 — local)
+| Old path on natural-herbs.in | Destination on mynaturalherbs.com |
+|---|---|
+| `/`, `/home` | `/` |
+| `/herbal-extracts` | `/herbal-extracts` |
+| `/raw-herbs` | `/raw-herbs` |
+| `/oils` | `/oils` |
+| `/soapnuts` | `/soapnuts` |
+| `/henna` | `/henna` |
+| `/terms-%26-conditions` | `/terms-conditions` |
 
-1. Create/claim a profile for **NaturalHerbs**, Faridabad.
-2. Use the exact NAP already on the site:
-   - C-9 Dayal Bagh, Dayal Bagh Colony, Faridabad, Haryana, India
-   - +91 8285330983 · naturalherbs555@gmail.com
-3. Add the website, business hours and real photos.
-4. Keep NAP identical on the site, GBP and directories.
-5. Repeat only if the Canada office is a real, staffed location.
+The old sitemap lists a homepage contact fragment. Browsers omit the fragment from HTTP requests, so a host-level redirect cannot match it by itself. Keep the contact link visible on the destination homepage. Confirm destinations for any store or booking URLs before applying broad rules. If the whole eligible site moves, use Search Console Change of Address after successful redirect checks and keep redirects active for at least a year. Update the website link on real profiles and partner pages.
 
-## 6. Legal and trust pages — Requires approval (P1)
+[Legacy sitemap](https://natural-herbs.in/sitemap.website.xml) · [Google site move guidance](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
 
-1. **Privacy policy**: what the enquiry form collects (name, email, phone, product interest, message), why, retention, who can access it, how to request deletion, analytics/cookies.
-2. **Certifications**: publish only certificates that are real and current. Do not add certificate numbers, organic logos or GMP claims without proof.
-3. **Real testimonials/case studies**: only with customer permission. Do not invent ratings or review counts.
+## 4. Verify measurement and business evidence
 
-## 7. Content work (P1–P2)
+- **Bing Webmaster Tools** — Import the verified Search Console property or use the optional build variable `BING_SITE_VERIFICATION`. Check the sitemap status.
+- **GA4** — Confirm the applicable privacy and consent setup, then set the production build variable `NEXT_PUBLIC_GA_ID` and verify events in DebugView after deployment. `enquiry_email_draft`, `phone_click`, `email_click` and `whatsapp_click` measure actions that may lead to an enquiry. Reconcile these with actual inbox, WhatsApp and sales records.
+- **Listings** — Confirm whether customers can visit a staffed Faridabad location or the business provides eligible in-person service before creating a Google Business Profile. Apply the same eligibility check separately to Cambridge.
+- **Product evidence** — Supply redacted batch COA/SDS, accurate extract specifications, certificate scope and expiry, lead-time and MOQ ranges and product/facility photographs. Start with soapnut grades, assay meaning and packing options. Review inherited claims about certifications, export volumes and customer retention before promoting them.
+- **Editorial and outreach approvals** — Approve privacy copy, customer stories and permission to contact approved trade or partner prospects before publication or outreach.
 
-See `seo/CONTENT-GAP-ANALYSIS.md`. Highest value first:
-
-- Soapnut grade/specification detail.
-- Extract-level detail (part used, standardization, application) where confirmed.
-- Quality & documentation page (COA, MSDS, packing, sampling).
-- Foxnuts: proper page or remove the mailto-only card.
-- Explainer articles (standardized extracts, henna vs indigo, supplier checklist).
-
-## 8. Images (P2)
-
-- Replace Unsplash stock with real product and facility photography.
-- Add real alt text and keep `next/image` dimensions.
-- Real photos will also make an image sitemap worthwhile later.
-
-## 9. Staging / preview protection (P2 — Vercel)
-
-Vercel preview deployments can be indexed if they are public. In Vercel:
-
-1. Project → Settings → Deployment Protection, or
-2. Add a `robots.txt`/header rule for preview environments, or
-3. Keep previews private.
-
-Confirm production stays indexable.
-
-## 10. Backlinks / digital PR (P3 — approval required)
-
-See `seo/BACKLINK-OPPORTUNITIES.md`. No outreach has been sent. Approve targets before contacting anyone. Never buy links.
-
-## 11. Monitoring cadence
-
-- **Weekly:** indexing errors, broken links, deploy status.
-- **Monthly:** Search Console queries/pages, CTR, CWV, conversions, competitor changes.
-- **Quarterly:** full audit, keyword review, content refresh, backlink review.
-- Use `seo/MONTHLY-SEO-REPORT-TEMPLATE.md`; never fill unavailable metrics — write `n/a`.
+[Google Business Profile eligibility](https://support.google.com/business/answer/13763036)

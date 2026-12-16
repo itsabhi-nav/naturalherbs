@@ -1,6 +1,6 @@
 # SEO TASKS — NaturalHerbs India
 
-**Updated:** 2026-12-01
+**Updated:** 2026-12-17
 Legend — Status: Completed · Partially completed · Recommended · Requires external access · Requires human approval · Not applicable
 Priority: P0 (blocks indexing / high impact, low effort) → P3 (nice to have)
 
@@ -8,21 +8,21 @@ Priority: P0 (blocks indexing / high impact, low effort) → P3 (nice to have)
 
 | ID | Stage | Task | Priority | Impact | Effort | Status | Evidence / files | Notes |
 |---|---|---|---|---|---|---|---|---|
-| T01 | 2 | Unique title + meta description per page | P0 | H | L | Completed | `lib/seo.ts` `pageMetadata()`, all page files | 9/9 unique, all descriptions ≤160 chars |
+| T01 | 2 | Unique title + meta description per page | P0 | H | L | Completed | `lib/seo.ts` `pageMetadata()`, all page files | 8/8 indexable pages unique, descriptions 146–157 chars |
 | T02 | 2 | Self-referencing canonical URLs | P0 | H | L | Completed | `lib/seo.ts` | Verified in built HTML |
 | T03 | 2 | hreflang | P0 | — | — | Not applicable | — | Single-language site (`en`) |
-| T04 | 2 | XML sitemap with only canonical, indexable URLs | P0 | H | L | Completed | `app/sitemap.ts` | 7 URLs; `/terms-conditions` (noindex) excluded |
+| T04 | 2 | XML sitemap with only canonical, indexable URLs | P0 | H | L | Completed | `app/sitemap.ts` | 8 URLs; `/terms-conditions` excluded |
 | T05 | 2 | Honest `lastmod` | P1 | M | L | Completed | `app/sitemap.ts` | Omitted; no reliable per-page dates exist |
-| T06 | 2 | robots.txt valid + sitemap ref + `Host` | P0 | H | L | Completed | `app/robots.ts` | `Host: mynaturalherbs.com` |
-| T07 | 2 | AI crawler policy | P1 | M | L | Completed | `app/robots.ts` | Search + retrieval allowed; training left as owner decision |
+| T06 | 2 | robots.txt valid with sitemap reference | P0 | H | L | Completed | `app/robots.ts` | Production origin comes from build configuration. |
+| T07 | 2 | AI crawler policy | P1 | M | L | Completed | `app/robots.ts` | GPTBot blocked; OAI-SearchBot allowed on public URLs |
 | T08 | 2 | Web app manifest | P2 | L | L | Completed | `app/manifest.ts` + layout link | |
 | T09 | 2 | llms.txt | P2 | L | L | Completed | `app/llms.txt/route.ts` | Optional convention; not a ranking signal |
 | T10 | 2 | Custom 404 returns real 404 | P1 | M | L | Completed | `app/not-found.tsx` | Verified `404` locally |
 | T11 | 2 | Security headers + remove `X-Powered-By` | P1 | M | L | Completed | `next.config.ts` | Added `X-Frame-Options: SAMEORIGIN` |
 | T12 | 2 | Static asset caching | P2 | M | L | Completed | `next.config.ts` | `logo.jpg`, `rochya.jpg`; icons already immutable |
 | T13 | 2 | Faceted / query-param crawl traps | P1 | M | L | Not applicable | — | No faceted navigation or search params |
-| T14 | 2 | Staging / preview protection | P2 | M | M | Requires external access | — | Hosting is Vercel (per README); set preview noindex at project level |
-| T15 | 2 | www/non-www + trailing-slash consistency | P1 | M | L | Requires external access | — | Depends on final domain/DNS; see OWNER-ACTIONS |
+| T14 | 2 | Staging / preview protection | P2 | M | M | Requires external access | — | Netlify preview header passes locally; deployed preview confirmation requires access. |
+| T15 | 2 | www/non-www + trailing-slash consistency | P1 | M | L | Completed | — | Production apex, www, HTTP and trailing-slash redirects verified publicly. |
 
 ## On-page SEO
 
@@ -42,23 +42,23 @@ Priority: P0 (blocks indexing / high impact, low effort) → P3 (nice to have)
 |---|---|---|---|---|---|---|---|---|
 | T30 | 2 | Organization + WebSite (global) | P0 | H | L | Completed | `lib/seo.ts` `siteGraph()` | |
 | T31 | 2 | Person (director) | P1 | M | L | Completed | `lib/seo.ts` | Real LinkedIn profile only |
-| T32 | 2 | LocalBusiness (India HQ + Canada office) | P1 | M | L | Completed | `lib/seo.ts` | Real addresses from `lib/data.ts` |
-| T33 | 2 | Product ItemList per catalog page | P1 | M | L | Completed | `lib/seo.ts` `itemBuilder()` | 4 catalogs |
+| T32 | 2 | Place (India HQ and Canada office) | P1 | M | L | Completed | `lib/seo.ts` | Real addresses from `lib/data.ts` |
+| T33 | 2 | ItemList per catalog page | P1 | M | L | Completed | `lib/seo.ts` `itemBuilder()` | 4 catalogs |
 | T34 | 2 | CollectionPage per catalog page | P1 | M | L | Completed | `lib/seo.ts` `collectionPage()` | |
 | T35 | 2 | ContactPage | P1 | M | L | Completed | `app/contact/page.tsx` | Existing schema retained and corrected |
 | T36 | 2 | BreadcrumbList | P1 | M | L | Completed | `lib/seo.ts` `breadcrumb()` | |
 | T37 | 2 | FAQPage | P2 | M | M | Not applicable | — | No genuine FAQ content on site; inventing it is not allowed |
 | T38 | 2 | Product / Offer with real prices | P2 | M | H | Requires human approval | — | No public prices in content; cannot fabricate |
-| T39 | 2 | JSON-LD validation | P0 | H | L | Completed | build output | 25 blocks, 0 parse errors |
+| T39 | 2 | JSON-LD validation | P0 | H | L | Completed | build output | 27 indexable-page blocks, 0 parse errors |
 
 ## GEO / AEO
 
 | ID | Stage | Task | Priority | Impact | Effort | Status | Evidence / files | Notes |
 |---|---|---|---|---|---|---|---|---|
 | T40 | 2 | Entity clarity (name, NAP, sameAs, founder) | P1 | H | L | Completed | `lib/seo.ts`, `lib/data.ts` | |
-| T41 | 2 | AI crawler policy | P1 | M | L | Completed | `app/robots.ts` | Training crawlers documented as pending |
+| T41 | 2 | AI crawler policy | P1 | M | L | Completed | `app/robots.ts` | GPTBot blocked; other training agents use public policies |
 | T42 | 2 | Server-rendered content | P0 | H | L | Completed | SSG | Verified in raw HTML |
-| T43 | 2 | Question-style headings / direct answers | P2 | M | H | Recommended | — | Editorial work; see CONTENT-GAP-ANALYSIS |
+| T43 | 2 | Question-style headings / direct answers | P2 | M | M | Completed | `/buyer-guide`, `/soapnuts` | Buyer sourcing and specification prompts |
 | T44 | 2 | llms.txt | P2 | L | L | Completed | `app/llms.txt/route.ts` | States facts already visible on site |
 
 ## E-E-A-T / trust
@@ -86,7 +86,7 @@ Priority: P0 (blocks indexing / high impact, low effort) → P3 (nice to have)
 | ID | Stage | Task | Priority | Impact | Effort | Status | Evidence / files | Notes |
 |---|---|---|---|---|---|---|---|---|
 | T70 | 2 | GA4 loader (env-gated) | P1 | H | L | Completed | `components/Analytics.tsx` | Loads only if `NEXT_PUBLIC_GA_ID` is set |
-| T71 | 2 | Conversion / event tracking | P1 | H | L | Completed | `lib/analytics.ts`, `components/AnalyticsEvents.tsx`, `ContactForm` | `contact_submit`, `whatsapp_click`, `email_click`, `phone_click`, `outbound_click`, `download` |
+| T71 | 2 | Conversion / event tracking | P1 | H | L | Completed | `lib/analytics.ts`, `components/AnalyticsEvents.tsx`, `ContactForm` | `enquiry_email_draft`, `whatsapp_click`, `email_click`, `phone_click`, `outbound_click`, `download` |
 | T72 | 2 | Search Console verification support | P0 | H | L | Completed | layout `verification` | Needs token from owner |
 | T73 | 2 | Bing verification support | P1 | M | L | Completed | layout `verification` | `BING_SITE_VERIFICATION` |
 | T74 | 2 | Connect GA4 property | P1 | H | L | Requires external access | — | Owner provides `G-XXXX` |
@@ -117,3 +117,14 @@ Priority: P0 (blocks indexing / high impact, low effort) → P3 (nice to have)
 | T94 | 3 | Conversion optimization plan | P2 | M | L | Completed | `seo/CONVERSION-OPTIMIZATION-PLAN.md` | |
 | T95 | 3 | Growth strategy (final) | P1 | H | M | Completed | `seo/SEO-GROWTH-STRATEGY.md` | |
 | T96 | 3 | Backlink outreach execution | P3 | M | H | Requires human approval | — | No outreach sent |
+
+## Release and measurement status
+
+| ID | Stage | Task | Priority | Impact | Effort | Status | Evidence / files | Notes |
+|---|---|---|---|---|---|---|---|---|
+| R01 | 2 | New deploy and live SEO regression check | P0 | H | L | Requires human approval | OWNER-ACTIONS | Changes are local |
+| R02 | 3 | Search Console indexing and visibility baseline | P0 | H | L | Requires external access | OWNER-ACTIONS | Actual ranks and index coverage unavailable |
+| R03 | 2 | Optional legacy consolidation | P1 | H | M | Requires human approval | OWNER-ACTIONS | Scope focused on the new website |
+| R04 | 2 | No-JavaScript headings and responsive render | P1 | H | M | Completed | IMPLEMENTATION-REPORT | Local Chrome |
+| R05 | 3 | Competitor, buyer content and ethical outreach planning | P1 | H | M | Completed | Research and growth documents | Outreach requires approval |
+| R06 | 2 | Field Core Web Vitals | P2 | M | M | Requires external access | CWV and CrUX | Lab LCP and CLS measured locally |

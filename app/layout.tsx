@@ -9,37 +9,14 @@ import ScrollTop from "@/components/ScrollTop";
 import JsonLd from "@/components/JsonLd";
 import Analytics from "@/components/Analytics";
 import AnalyticsEvents from "@/components/AnalyticsEvents";
-import { siteGraph, SITE_URL, SITE_NAME, SEO_SUMMARY } from "@/lib/seo";
+import { siteGraph, SITE_URL, SITE_NAME } from "@/lib/seo";
 
 const GOOGLE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION;
 const BING_VERIFICATION = process.env.BING_SITE_VERIFICATION;
 
-const KEYWORDS = [
-  "herbal extracts manufacturer India",
-  "botanical extracts supplier",
-  "raw herbs exporter India",
-  "ayurvedic herbs wholesale",
-  "ashwagandha bulk supplier",
-  "essential oils exporter India",
-  "soapnut reetha wholesale",
-  "soapnut liquid extract supplier",
-  "henna powder exporter",
-  "indigo natural dyes bulk",
-  "organic soapnuts India",
-  "herbal products international shipping",
-  "cosmeceutical ingredients India",
-  "NaturalHerbs Global",
-];
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: `${SITE_NAME}, From Nature, For You`,
-    template: `%s, ${SITE_NAME}`,
-  },
-  description: SEO_SUMMARY,
-  keywords: KEYWORDS,
-  authors: [{ name: "Rochya Singh", url: `${SITE_URL}/contact` }],
+  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
   creator: "NaturalHerbs",
   publisher: "NaturalHerbs",
   category: "Health & Wellness",
@@ -59,22 +36,6 @@ export const metadata: Metadata = {
       "max-snippet": -1,
       "max-video-preview": -1,
     },
-  },
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    siteName: SITE_NAME,
-    title: `${SITE_NAME}, From Nature, For You`,
-    description: SEO_SUMMARY,
-    locale: "en_IN",
-    url: SITE_URL,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${SITE_NAME}, From Nature, For You`,
-    description: SEO_SUMMARY,
   },
   formatDetection: {
     telephone: true,
@@ -97,7 +58,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className="bg-bark text-cream font-sans antialiased">
         <link rel="preconnect" href="https://images.unsplash.com" />
-        <link rel="dns-prefetch" href="https://picsum.photos" />
         <JsonLd id="ld-site" data={siteGraph()} />
         <SmoothScroll>
           <ScrollProgress />
