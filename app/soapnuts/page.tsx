@@ -9,9 +9,9 @@ import { SOAPNUT_SERVICES, SOAPNUT_CONCENTRATES, SOAPNUT_LEGACY } from "@/lib/da
 import { breadcrumb, itemBuilder, pageMetadata, collectionPage } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Bulk Soapnuts (Reetha) & Liquid Extract",
+  title: "Bulk Soapnut Supplier | Reetha & Extracts",
   description:
-    "Bulk reetha (soapnut) shells, liquid extracts and custom packing from India. Ask NaturalHerbs for a sample, specification, COA or wholesale quote.",
+    "Source bulk soap nuts (reetha), shells and liquid extracts from India. Contact NaturalHerbs for wholesale quotes, samples, specifications and packing options.",
   path: "/soapnuts",
 });
 
@@ -44,8 +44,8 @@ export default function SoapnutsPage() {
       />
       <PageHero
         eyebrow="Soapnuts Export"
-        title="Bulk soapnuts (reetha) & extracts"
-        copy="NaturalHerbs exports soapnut shells and reetha extracts from India. Choose bulk Sapindus mukorossi shells, ask about liquid, soft or dry extract, or enquire about custom packing."
+        title="Bulk soap nuts (reetha) & extracts"
+        copy="NaturalHerbs supplies and exports soap nuts, also called soapnuts or reetha, from India. Enquire about bulk Sapindus mukorossi shells, liquid, soft or dry extract, and custom packing."
       />
 
       {/* Business services */}

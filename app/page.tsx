@@ -77,8 +77,9 @@ export default function HomePage() {
                   as a humble vision to reconnect the world with ancient botanical wisdom.
                 </p>
                 <p className="mt-5 max-w-lg text-lg leading-relaxed text-sage">
-                  Today, we stand as a global leader in natural wellness, offering a{" "}
-                  <span className="font-bold text-cream">regal range of botanical extracts and herbs</span>.
+                  Explore our range of{" "}
+                  <span className="font-bold text-cream">botanical extracts and herbs</span> online, then
+                  contact us with your specifications for a wholesale quote or sample.
                 </p>
               </Reveal>
               <Reveal delay={0.3}>
