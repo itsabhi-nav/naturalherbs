@@ -67,6 +67,16 @@ def fetch(url):
         return response.status, response.geturl(), response.headers, response.read()
 
 
+def schema_entities(value):
+    if isinstance(value, dict):
+        yield value
+        for child in value.values():
+            yield from schema_entities(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from schema_entities(child)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("base", help="Origin to fetch, such as http://localhost:3100")
@@ -89,11 +99,12 @@ def main():
 
     pages = {}
     titles, descriptions, social_assets = set(), set(), set()
-    for path in sorted(PUBLIC_PATHS | {"/terms-conditions", "/missing-seo-audit-page"}):
+    missing_paths = {"/lander", "/missing-seo-audit-page"}
+    for path in sorted(PUBLIC_PATHS | missing_paths | {"/terms-conditions"}):
         status, final, headers, html = fetch(base + path)
         page = Page(html.decode())
         assert len(page.headings) == 1 and "opacity:0" not in page.headings[0], (path, page.headings)
-        if path == "/missing-seo-audit-page":
+        if path in missing_paths:
             assert status == 404 and not page.canonicals, (status, page.canonicals)
             assert any("noindex" in value for value in page.meta["robots"])
             continue
@@ -103,6 +114,11 @@ def main():
         assert ("noindex" in headers.get("X-Robots-Tag", "").lower()) == args.preview, path
         assert all(graph["@context"] == "https://schema.org" for graph in page.graphs), path
         assert any("Organization" in {node.get("@type") for node in graph.get("@graph", [])} for graph in page.graphs), path
+        for entity in schema_entities(page.graphs):
+            types = entity.get("@type", [])
+            if isinstance(types, str):
+                types = [types]
+            assert "Product" not in types, (path, entity.get("name"), "Unexpected Product markup on a catalog or enquiry page")
         pages[path] = page
         if path == "/terms-conditions":
             assert any("noindex" in value for value in page.meta["robots"])
@@ -137,8 +153,10 @@ def main():
     for path in social_assets:
         status, _, headers, _ = fetch(base + path)
         assert status == 200 and headers.get_content_type().startswith("image/"), path
-    for path in ("/llms.txt", "/manifest.webmanifest"):
-        assert fetch(base + path)[0] == 200, path
+    assert fetch(base + "/llms.txt")[0] == 200
+    status, _, headers, manifest = fetch(base + "/manifest.webmanifest")
+    assert status == 200 and headers.get_content_type() == "application/manifest+json"
+    assert json.loads(manifest)["name"]
     assert fetch(base + "/herbal-extracts/")[1] == base + "/herbal-extracts"
     print("PASS sitemap, robots, index directives, status codes, internal links, fragment links and social images")
 

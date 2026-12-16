@@ -20,6 +20,15 @@ Updated 2026-12-17. The public production response identifies Netlify. The legac
 
 [Search Console property types](https://support.google.com/webmasters/answer/34592) · [URL Inspection](https://support.google.com/webmasters/answer/12482179)
 
+### Search Console findings from 2026-12-17
+
+- The live deployment emitted 110 invalid `Product` items: 60 herbal extracts, 24 raw herbs, 19 oils, 2 soapnut concentrates and 5 items on contact. The SEO branch uses `ItemList` for the catalogs and an enquiry page entity for contact. After the release, run the smoke test and use Rich Results Test or URL Inspection on `/oils`, `/herbal-extracts`, `/raw-herbs`, `/soapnuts` and `/contact`. Once each live URL serves the corrected markup, select **Validate fix** for the Product snippets issue and let Google finish the cycle. Dedicated product rich results require a specific product page with eligible, accurate product data.
+- All three HTTP or www homepage variants permanently redirect to `https://mynaturalherbs.com/`. The combined HTTP+www variant takes two hops. Their redirect exclusion is expected. Use URL Inspection on the HTTPS apex homepage to see Google's selected canonical and indexing status.
+- Both www `/lander` variants now lead to the HTTPS apex `/lander` response, which already returns 404 and is outside the sitemap. The old duplicate observations can clear as Google revisits them. Leave the 404 in place for this path, which has no equivalent page in the site.
+- `/terms-conditions` intentionally returns 200 with `noindex`. `/manifest.webmanifest` is a 200 JSON app manifest and stays outside the sitemap. Neither is a target for organic search indexing.
+
+[Product snippet requirements](https://developers.google.com/search/docs/appearance/structured-data/product-snippet) · [Page indexing report](https://support.google.com/webmasters/answer/7440203)
+
 ## 3. Consolidate the legacy domain if it has been retired
 
 The GoDaddy site at `natural-herbs.in` returns 200 and its homepage declares itself canonical. A public result also surfaced its soapnut page. The original site may have shoppers using its store or booking flow, so review store, booking, email and DNS dependencies before retiring it. Preserve any active flows and export the Search Console and backlink landing-page inventory.
